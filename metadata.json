@@ -1,0 +1,6 @@
+{
+  "name": "GreenNest Nursery",
+  "description": "A premium full-stack nursery eCommerce and gardening service marketplace with AI-powered plant care and real-time features.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

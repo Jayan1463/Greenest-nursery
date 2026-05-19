@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data for customers and freelancers",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "freelancer", "admin"] },
+        "phoneNumber": { "type": "string" },
+        "addresses": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Nursery products (plants, seeds, etc.)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "stock": { "type": "integer" },
+        "imageURL": { "type": "string" },
+        "careInstructions": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "integer" }
+      },
+      "required": ["name", "price", "category"]
+    },
+    "Freelancer": {
+      "title": "Freelancer",
+      "description": "Freelancer specific profile data",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bio": { "type": "string" },
+        "specialties": { "type": "array" },
+        "rating": { "type": "number" },
+        "portfolio": { "type": "array" },
+        "hourlyRate": { "type": "number" },
+        "location": { "type": "string" },
+        "availability": { "type": "object" }
+      },
+      "required": ["userId", "bio"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Service booking record",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "freelancerId": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "amount": { "type": "number" },
+        "paymentId": { "type": "string" }
+      },
+      "required": ["customerId", "freelancerId", "status"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Product order record",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["processing", "shipped", "delivered", "cancelled"] },
+        "shippingAddress": { "type": "object" },
+        "paymentId": { "type": "string" },
+        "trackingNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Shopping cart per user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User reviews for products or freelancers",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "type": { "type": "string", "enum": ["product", "freelancer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "Global users collection" },
+    "products": { "schema": "Product", "description": "Nursery products catalog" },
+    "freelancers": { "schema": "Freelancer", "description": "Freelancer profiles" },
+    "bookings": { "schema": "Booking", "description": "Service bookings" },
+    "orders": { "schema": "Order", "description": "Product orders" },
+    "carts": { "schema": "Cart", "description": "Persistent carts" },
+    "reviews": { "schema": "Review", "description": "User reviews" }
+  }
+}
