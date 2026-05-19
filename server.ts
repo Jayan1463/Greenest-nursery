@@ -3,6 +3,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import appConfig from "./app-config.json";
 
 dotenv.config();
 
@@ -72,7 +73,7 @@ app.post("/api/ai/detect-disease", async (req, res) => {
     };
     
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
+      model: process.env.GEMINI_MODEL || appConfig.ai.model,
       contents: { parts: [{ text: prompt }, imagePart] },
     });
 
@@ -101,6 +102,7 @@ async function setupVite() {
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running at http://localhost:${PORT}`);
+    console.log(`Configured app domain: ${process.env.APP_URL || process.env.VITE_APP_DOMAIN || appConfig.app.domain}`);
   });
 }
 

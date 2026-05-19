@@ -42,9 +42,13 @@ export default function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-4">
-            <button className="w-10 h-10 rounded-full border border-stone flex items-center justify-center text-forest hover:bg-stone/20 transition-colors">
+            <Link
+              to="/catalog?focusSearch=1"
+              aria-label="Search catalog"
+              className="w-10 h-10 rounded-full border border-stone flex items-center justify-center text-forest hover:bg-stone/20 transition-colors"
+            >
               <Search size={18} />
-            </button>
+            </Link>
             <Link to="/cart" className="px-5 h-10 rounded-full bg-forest text-white text-[10px] font-bold flex items-center tracking-widest relative hover:bg-forest/90 transition-colors">
               CART ({items.length})
             </Link>

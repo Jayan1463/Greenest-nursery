@@ -1,0 +1,18 @@
+{
+  "app": {
+    "name": "GreenNest Nursery",
+    "domain": "http://localhost:3000"
+  },
+  "firebase": {
+    "projectId": "gen-lang-client-0036805918",
+    "apiKey": "AIzaSyAignZjso-OGCdBAxhojp_MGfk2B1bD6Ro",
+    "authDomain": "gen-lang-client-0036805918.firebaseapp.com",
+    "storageBucket": "gen-lang-client-0036805918.firebasestorage.app",
+    "messagingSenderId": "347187437837",
+    "appId": "1:347187437837:web:8ef2d8af0da85f8f2f9044",
+    "firestoreDatabaseId": "(default)"
+  },
+  "ai": {
+    "model": "gemini-3-flash-preview"
+  }
+}

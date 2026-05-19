@@ -5,6 +5,7 @@ import { useCart } from "../lib/CartContext";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useNavigate } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 const categories = ["All", "Indoor", "Outdoor", "Rare", "Succulents", "Supplies"];
 
@@ -15,6 +16,7 @@ export default function Catalog() {
   const [loading, setLoading] = useState(true);
   const { addToCart, clearCart } = useCart();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
     setLoading(true);
@@ -33,6 +35,13 @@ export default function Catalog() {
 
     return () => unsubscribe();
   }, [activeCategory]);
+
+  useEffect(() => {
+    if (searchParams.get("focusSearch") === "1") {
+      const input = document.getElementById("catalog-search") as HTMLInputElement | null;
+      input?.focus();
+    }
+  }, [searchParams]);
 
   const handleBuyNow = (product: any) => {
     clearCart(); // Clear cart for single item purchase
@@ -71,6 +80,7 @@ export default function Catalog() {
           <div className="relative w-full md:w-96 group">
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-sage group-focus-within:text-forest transition-colors" size={18} />
             <input
+              id="catalog-search"
               type="text"
               placeholder="SEARCH CATALOG..."
               value={searchQuery}

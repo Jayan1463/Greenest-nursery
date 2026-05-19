@@ -1,20 +1,20 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import firebaseConfigLocal from "../../firebase-applet-config.json";
+import appConfig from "../../app-config.json";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || firebaseConfigLocal.apiKey,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || firebaseConfigLocal.authDomain,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || firebaseConfigLocal.projectId,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || firebaseConfigLocal.storageBucket,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || firebaseConfigLocal.messagingSenderId,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || firebaseConfigLocal.appId
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || appConfig.firebase.apiKey,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || appConfig.firebase.authDomain,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || appConfig.firebase.projectId,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || appConfig.firebase.storageBucket,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || appConfig.firebase.messagingSenderId,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || appConfig.firebase.appId
 };
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
 // Use specific databaseId if provided in config, otherwise default
-const databaseId = (firebaseConfigLocal as any).firestoreDatabaseId || "(default)";
+const databaseId = appConfig.firebase.firestoreDatabaseId || "(default)";
 export const db = getFirestore(app, databaseId);
